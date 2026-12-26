@@ -13,6 +13,8 @@ A tool for planning team compositions ("comps") for Eternal Return.
 - Build comps for each team, with an optional RouteID and weapon for each character
 - Export / import team and player data
 - Look up saved comps by character (Find comps)
+- Filter the character list by category icons (Tank, Fighter, Assassin, Mage, Ranged DPS, Support)
+- Get comp suggestions for 3 players of your team, based on pro play (Suggest comps), including which character to practice next
 - Dark mode (toggle at the top of the screen)
 - Use the app in Japanese, English, Korean, or Traditional Chinese (searching characters works with names in any language)
 
@@ -26,6 +28,7 @@ For Windows 11 (64-bit). **You do not need to install .NET separately** — the 
   - Beta-007 adds weapon data to `ertool.db` (it is updated automatically on launch, and your existing data is kept). If you might go back to Beta-006 or earlier, back up `ertool.db` before updating.
 
 Sample data is available in the [`Sample/2026-KEL`](./Sample/2026-KEL) folder of this repository.
+The pro comps in this sample (2026-KEL) are built into the app as the data for [Suggest comps](#suggesting-comps-from-pro-play).
 
 The screen is laid out as: **Player area** on the left, the **character list** at the bottom center, and the **Team area** on the right.
 
@@ -57,6 +60,11 @@ The screen is laid out as: **Player area** on the left, the **character list** a
 - **Drag and drop a character image** from the list at the bottom center into the Player area.
 - To remove one, drag it onto the trash bin below.
 - Use the filter box to **search characters by name**. A match in any language works (for example, "Ay" finds Aya). Hiragana and katakana are treated the same, and several words separated by spaces must all match.
+- Press a **category icon** below the filter box to show only the characters in that category.
+  - Only one category can be selected. Pressing another icon switches to that category, and pressing the selected icon again clears it.
+  - Hover over an icon to see the category name (Tank, Fighter, etc.).
+  - Used together with the name filter, only characters that match both are shown.
+  - Some characters belong to more than one category (for example, Aya is both Mage and Ranged DPS).
 
 ### Swapping players
 
@@ -120,11 +128,33 @@ Answer "which comps include this character?" across all your saved teams.
 - The **"Find comps" button** at the top opens a separate window. You can keep using the main window while it is open.
 - **Click characters** in the list on the left to select them (up to 3).
   - Use the box at the top to filter by name (any language works).
+  - You can also filter with the category icons (they work the same as in the main window's character list).
   - Selected characters are shown at the top right. Click one to unselect it, or use "Clear" to unselect all.
 - Comps that **include all the selected characters** are listed on the right.
   - Each result shows the team name, the comp number, and the three players with their characters and RouteIDs. The selected characters are highlighted.
   - Results are sorted by team name, then by comp number.
 - Only **saved data** is searched. Changes you are still editing in the main window (not saved yet) are not included.
+
+---
+
+## Suggesting comps from pro play
+
+Based on comps used in pro tournaments, the app suggests comps that fit 3 players of your team, and which character to practice next.
+
+- The **"Suggest comps" button** (light bulb icon) at the top opens a separate window. You can keep using the main window while it is open.
+- **Select 3 players** under "Players (this team)" on the left. If the team has exactly 3 players, all of them are selected from the start.
+- There are two kinds of suggestions.
+  - **Ready now**: all three characters are already in the players' pools.
+  - **One more to practice**: two characters are ready, and the comp works once someone practices the remaining one. The character to practice is marked with a red frame and "Practice this".
+- Each suggestion shows which player takes which character. The player who plays more characters of the same category is preferred for practicing.
+- Suggestions are sorted: ready-now comps first, then by the number of pro teams that used the comp, then by how often it was used. The names of those pro teams are shown too.
+- You can narrow down the list on the left.
+  - **Pro data**: choose the tournament (2026-KEL is currently included), or "All tournaments".
+  - **Who practices**: "All", "Ready now only (no practice)", or "<player> practices".
+  - **Hide comps already in this team**: hides suggestions whose players and characters are exactly the same as a comp in your team (on by default). The same three characters with different players are not hidden.
+- The players' pools are taken from **what you are editing in the main window** (including unsaved changes). If you edit the main window while this window is open, the suggestions update right away.
+- Weapons are not considered.
+- When there are many suggestions, the top 100 are shown.
 
 ---
 
