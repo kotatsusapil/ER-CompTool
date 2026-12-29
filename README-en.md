@@ -14,7 +14,9 @@ A tool for planning team compositions ("comps") for Eternal Return.
 - Export / import team and player data
 - Look up saved comps by character (Find comps)
 - Filter the character list by category icons (Tank, Fighter, Assassin, Mage, Ranged DPS, Support)
-- Get comp suggestions for 3 players of your team, based on pro play (Suggest comps), including which character to practice next
+- Get comp suggestions for 3 players of your team, based on pro play (Suggest comps), including which character to practice next. Suggestions can be added to your team as comps
+- See which players of your team can use each character in a table (Pool table)
+- Copy comps as an image and paste them into Discord, etc. (one comp, or all comps of the team)
 - Dark mode (toggle at the top of the screen)
 - Use the app in Japanese, English, Korean, or Traditional Chinese (searching characters works with names in any language)
 
@@ -58,7 +60,8 @@ The screen is laid out as: **Player area** on the left, the **character list** a
 ### Assigning characters to a player
 
 - **Drag and drop a character image** from the list at the bottom center into the Player area.
-- To remove one, drag it onto the trash bin below.
+- To remove one, **right-click** it in the Player area (there is no confirmation).
+  - It is also removed from the comps that use it. Press **Ctrl+Z** to undo.
 - Use the filter box to **search characters by name**. A match in any language works (for example, "Ay" finds Aya). Hiragana and katakana are treated the same, and several words separated by spaces must all match.
 - Press a **category icon** below the filter box to show only the characters in that category.
   - Only one category can be selected. Pressing another icon switches to that category, and pressing the selected icon again clears it.
@@ -119,6 +122,19 @@ The screen is laid out as: **Player area** on the left, the **character list** a
 - **Alex** is a character designed to have his equipment updated, so his weapon is fixed to Tonfa.
 - **Echion** can only use the evolved weapons (Deathadder, BlackMamba, Sidewinder).
 
+### Copying comps as an image
+
+Copies comps to the clipboard as an image, ready to paste into Discord and other apps.
+
+- **"Copy as image"**: copies the comp you are viewing.
+- **"Copy all comps"**: copies all comps of the team as one image. Comps with no characters are skipped.
+  - The image is a table with one row per comp and one column per player, so you can see who plays what at a glance.
+  - Player columns follow the Player number order on the left. The cell is left blank for a player who is not in that comp.
+  - With many comps (9 or more), the table is split and placed side by side.
+- The image shows the team name, comp number, characters, player names, weapons, and RouteIDs. Weapons and RouteIDs that are not set are left out.
+- Unsaved changes are included.
+- The colors follow the dark mode setting.
+
 ---
 
 ## Finding comps by character
@@ -153,14 +169,34 @@ Based on comps used in pro tournaments, the app suggests comps that fit 3 player
   - **Who practices**: "All", "Ready now only (no practice)", or "<player> practices".
   - **Hide comps already in this team**: hides suggestions whose players and characters are exactly the same as a comp in your team (on by default). The same three characters with different players are not hidden.
 - The players' pools are taken from **what you are editing in the main window** (including unsaved changes). If you edit the main window while this window is open, the suggestions update right away.
+- Press **"Add to team"** to add a suggestion to your team as a new comp.
+  - Nothing is written to the database until you save. Press **Ctrl+Z** in the main window to undo.
+  - For "One more to practice" suggestions, the app asks first, then also adds the character to that player's pool. Players are shared across teams, so once saved this applies to their other teams too.
+  - A comp that is exactly the same as one already in the team is not added.
 - Weapons are not considered.
 - When there are many suggestions, the top 100 are shown.
 
 ---
 
+## Pool table
+
+See which players of the current team can use each character.
+
+- The **"Pool table" button** at the top opens a separate window. You can keep using the main window while it is open.
+- The upper table shows the **number of usable characters per category**. Zeros are highlighted, so you can see which categories your team lacks.
+  - The "Team" column counts each character once, even if several players can use it.
+- The lower table is **characters × players**. A ✓ marks the characters a player can use, and the number of players is shown on the right. It is highlighted when only one player can use the character.
+- You can narrow down the list on the left.
+  - By name and category (the same as in the main window's character list)
+  - **Show**: "All", "Usable by someone", "Usable by only one", or "Usable by nobody"
+- The table shows **what you are editing in the main window** (including unsaved changes) and updates right away when you edit.
+- This window is for viewing only. Edit in the main window.
+
+---
+
 ## Saving and undo
 
-- Changes are kept as a draft and are not written to the database until you save. While there are unsaved changes, **"● Unsaved"** is shown.
+- Changes are kept as a draft and are not written to the database until you save. While there are unsaved changes, **"Unsaved"** is shown.
 - **Ctrl+S**: saves the open team and players together (Save all).
 - **Ctrl+Z**: undoes the last action (redo is also available).
 - Players and teams can also be saved individually.
